@@ -30,7 +30,8 @@
         export PS1="\[\033[1;34m\](nix-dev) \[\033[1;32m\]\u@\h\[\033[00m\] $ "
 
         figlet "Shamir" | lolcat
-        echo -e "\033[1;31mJudul  :\033[0m Deteksi dan Identifikasi Kecurangan Pembagian Rahasia Linear Berbasis Skema Shamir"
+        echo -e "\033[1;31mJudul  :\033[0m Deteksi dan Identifikasi Kecurangan Pembagian Rahasia Linear Berbasis Skema Shamir dengan Koefisien"
+        echo -e "\033[1;31m        \033[0m Barisan rekurensi"
         echo -e "\033[1;31mAuthor :\033[0m Mathew Elhans"
         echo " "
         echo -e "\033[1;33mProject Status:\033[0m"

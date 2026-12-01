@@ -53,3 +53,42 @@ def lagrange_interpolation(x, sample_points, sample_shares):
     interpolation_sum = sum( share * _basis_polynomial(x, i, sample_points) 
                             for i, share in enumerate(sample_shares)) % PRIME
     return interpolation_sum
+
+def get_interpolation_coefficients(sample_points, sample_shares):
+    n = len(sample_points)
+
+    # Evaluate the existing interpolator at x = 0, 1, ..., n-1.
+    values = [
+        lagrange_interpolation(x, sample_points, sample_shares)
+        for x in range(n)
+    ]
+
+    # Build a Vandermonde system: values[i] = sum(coeffs[j] * i**j)
+    matrix = [
+        [pow(x, j, PRIME) for j in range(n)] + [values[x]]
+        for x in range(n)
+    ]
+
+    # Gaussian elimination modulo PRIME
+    for col in range(n):
+        pivot = next(
+            (row for row in range(col, n) if matrix[row][col] % PRIME != 0),
+            None,
+        )
+        if pivot is None:
+            raise ValueError("Cannot determine unique coefficients")
+
+        matrix[col], matrix[pivot] = matrix[pivot], matrix[col]
+
+        inv = pow(matrix[col][col], -1, PRIME)
+        matrix[col] = [(v * inv) % PRIME for v in matrix[col]]
+
+        for row in range(n):
+            if row != col:
+                factor = matrix[row][col]
+                matrix[row] = [
+                    (matrix[row][k] - factor * matrix[col][k]) % PRIME
+                    for k in range(n + 1)
+                ]
+
+    return [matrix[i][n] for i in range(n) if matrix[i][n] != 0]
